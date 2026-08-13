@@ -1,0 +1,2 @@
+-- This is optional seed data for testing
+-- In production, the pairing flow creates all necessary records

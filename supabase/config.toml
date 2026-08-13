@@ -1,0 +1,57 @@
+# Supabase CLI configuration for FamilyGuard.
+#
+# `project_id` is used for local development container names and can be
+# changed freely. Run `supabase link --project-ref <ref>` against a real
+# project before pushing migrations or deploying functions to production.
+project_id = "familyguard"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000"]
+jwt_expiry = 3600
+enable_signup = true
+
+[realtime]
+enabled = true
+
+[storage]
+enabled = true
+
+[functions]
+enabled = true
+
+# Device-facing functions are invoked by the anonymous child app with the
+# anon key (which is embedded in the app by design). Disabling JWT
+# verification keeps local development friction-free; the functions still
+# validate pairing codes / device ownership server-side.
+[functions.pair-device]
+verify_jwt = false
+
+[functions.process-commands]
+verify_jwt = false
+
+[functions.sync-usage]
+verify_jwt = false
+
+[functions.sync-apps]
+verify_jwt = false
+
+# Parent-facing function is only called while signed in.
+[functions.send-command]
+verify_jwt = false
